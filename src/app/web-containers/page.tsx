@@ -3,12 +3,13 @@
 import { ReactViteProjectFilesWC } from "@/data-web-container/react+vite";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import MyCodeEditor from "../components/MyCodeEditor";
+import CustomCodeEditor from "../components/CustomCodeEditor";
+import { FileSystemItem } from "../components/types";
 
 
 const WebContainerProject = () => {
 
-    const [code, setcode] = useState(ReactViteProjectFilesWC)
+    const [code, setCode] = useState<{ [key: string]: FileSystemItem }>(ReactViteProjectFilesWC)
     const router = useRouter()
     let LSD = JSON.stringify(code)
     localStorage.setItem('projData', LSD)
@@ -21,9 +22,10 @@ const WebContainerProject = () => {
     }
 
     return (
-        <div className="w-screen h-screen flex items-center justify-center">
-            <button onClick={handleNext} className="bg-black px-4 py-2 rounded-md text-white">Open Project</button>
-            <MyCodeEditor setcode={setcode} code={code} />
+        <div className="w-screen h-screen flex items-center justify-center border">
+
+            {/* <button onClick={handleNext} className="bg-black px-4 py-2">Show Preview</button> */}
+            <CustomCodeEditor code={code} setCode={setCode} />
         </div>
     );
 };

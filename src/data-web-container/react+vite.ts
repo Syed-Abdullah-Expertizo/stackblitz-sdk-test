@@ -1,25 +1,138 @@
 export const ReactViteProjectFilesWC = {
-  "index.html": {
-    file: {
-      contents: `<!DOCTYPE html>
-  <html lang="en">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Vite React Blog Project</title>
-    </head>
-    <body>
-      <div id="root"></div>
-      <script type="module" src="src/main.tsx"></script>
-    </body>
-  </html>`,
-    },
-  },
-
   src: {
     directory: {
 
-    "index.css": {
+      Header:{
+        directory:{
+          "index.tsx":{
+            file:{
+              contents:`const Header: React.FC = () => {
+  return (
+    <header className="bg-black text-white px-4 py-2 flex justify-between items-center">
+      <div className="text-xl font-bold">My Blog</div>
+      <nav className="flex gap-4 text-sm">
+        <a href="#home" className="hover:underline">Home</a>
+        <a href="#about" className="hover:underline">About</a>
+        <a href="#categories" className="hover:underline">Categories</a>
+        <a href="#contact" className="hover:underline">Contact</a>
+      </nav>
+      <input
+        type="text"
+        placeholder="Search..."
+        className="ml-4 p-1 text-sm rounded border border-gray-400"
+      />
+    </header>
+  );
+};
+
+export default Header`
+            }
+          }
+        }
+      },
+
+      HeroSection:{
+        directory:{
+          "index.tsx":{
+            file:{
+              contents:`const HeroSection: React.FC = () => {
+  return (
+    <section className="bg-white text-black py-16 flex flex-col items-center">
+      <h1 className="text-4xl font-extrabold mb-4">Welcome to My Blog</h1>
+      <p className="text-lg mb-6 max-w-2xl text-center">
+        Discover insights, stories, and experiences that inspire and educate.
+        Dive into a world of creativity and knowledge with our thoughtfully
+        crafted posts.
+      </p>
+      <button
+        className="bg-gradient-to-r from-blue-400 to-orange-400 text-white py-2 px-6 rounded-full shadow hover:opacity-90"
+        onClick={() =>
+          document.getElementById("mainContent")?.scrollIntoView({
+            behavior: "smooth",
+          })
+        }
+      >
+        Read More
+      </button>
+    </section>
+  );
+};
+
+export default HeroSection`
+            }
+          }
+        }
+      },
+
+      BlogList:{
+        directory:{
+          "index.tsx":{
+            file:{
+              contents:`const BlogList: React.FC = () => {
+  const posts = [
+    { id: 1, title: "First Blog Post", date: "Oct 1, 2023", excerpt: "This is the first blog post.", image: "image1.jpg" },
+    { id: 2, title: "Second Blog Post", date: "Oct 10, 2023", excerpt: "This is the second blog post.", image: "image2.jpg" },
+    { id: 3, title: "Third Blog Post", date: "Oct 20, 2023", excerpt: "This is the third blog post.", image: "image3.jpg" },
+  ];
+
+  return (
+    <div id="mainContent" className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+      {posts.map((post) => (
+        <div key={post.id} className="border rounded-lg overflow-hidden shadow hover:shadow-lg">
+          <img src={post.image} alt={post.title} className="h-48 w-full object-cover" />
+          <div className="p-4">
+            <h3 className="font-bold text-lg">{post.title}</h3>
+            <p className="text-gray-600 text-sm">{post.date}</p>
+            <p className="text-gray-700 mt-2">{post.excerpt}</p>
+            <button
+              className="mt-4 text-blue-500 hover:underline text-sm"
+              onClick={() => alert("Read More clicked for " + post.title)}
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default BlogList`
+            }
+          }
+        }
+      },
+
+      
+      Footer:{
+        directory:{
+          "index.tsx":{
+            file:{
+              contents:`const Footer: React.FC = () => {
+  return (
+    <footer className="bg-black text-white py-6">
+      <div className="max-w-6xl mx-auto px-4">
+        <p className="text-center text-sm">
+          &copy; 2023 My Blog. All rights reserved.
+        </p>
+        <p className="text-center text-sm">
+          <a href="#about" className="hover:underline text-gray-400">About</a> |
+          <a href="#contact" className="hover:underline text-gray-400">Contact</a>
+        </p>
+      </div>
+    </footer>
+  );
+};
+
+
+export default Footer`
+            }
+          }
+        }
+      },
+
+     
+      "index.css": {
       file: {
         contents: `@tailwind base;
         @tailwind components;
@@ -56,112 +169,11 @@ export const ReactViteProjectFilesWC = {
       "generatedPage.tsx": {
         file: {
           contents: `import React from "react";
-
-const Header: React.FC = () => {
-  return (
-    <header className="bg-black text-white px-4 py-2 flex justify-between items-center">
-      <div className="text-xl font-bold">My Blog</div>
-      <nav className="flex gap-4 text-sm">
-        <a href="#home" className="hover:underline">Home</a>
-        <a href="#about" className="hover:underline">About</a>
-        <a href="#categories" className="hover:underline">Categories</a>
-        <a href="#contact" className="hover:underline">Contact</a>
-      </nav>
-      <input
-        type="text"
-        placeholder="Search..."
-        className="ml-4 p-1 text-sm rounded border border-gray-400"
-      />
-    </header>
-  );
-};
-
-const HeroSection: React.FC = () => {
-  return (
-    <section className="bg-white text-black py-16 flex flex-col items-center">
-      <h1 className="text-4xl font-extrabold mb-4">Welcome to My Blog</h1>
-      <p className="text-lg mb-6 max-w-2xl text-center">
-        Discover insights, stories, and experiences that inspire and educate.
-        Dive into a world of creativity and knowledge with our thoughtfully
-        crafted posts.
-      </p>
-      <button
-        className="bg-gradient-to-r from-blue-400 to-orange-400 text-white py-2 px-6 rounded-full shadow hover:opacity-90"
-        onClick={() =>
-          document.getElementById("mainContent")?.scrollIntoView({
-            behavior: "smooth",
-          })
-        }
-      >
-        Read More
-      </button>
-    </section>
-  );
-};
-
-const BlogList: React.FC = () => {
-  const posts = [
-    { id: 1, title: "First Blog Post", date: "Oct 1, 2023", excerpt: "This is the first blog post.", image: "image1.jpg" },
-    { id: 2, title: "Second Blog Post", date: "Oct 10, 2023", excerpt: "This is the second blog post.", image: "image2.jpg" },
-    { id: 3, title: "Third Blog Post", date: "Oct 20, 2023", excerpt: "This is the third blog post.", image: "image3.jpg" },
-  ];
-
-  return (
-    <div id="mainContent" className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-      {posts.map((post) => (
-        <div key={post.id} className="border rounded-lg overflow-hidden shadow hover:shadow-lg">
-          <img src={post.image} alt={post.title} className="h-48 w-full object-cover" />
-          <div className="p-4">
-            <h3 className="font-bold text-lg">{post.title}</h3>
-            <p className="text-gray-600 text-sm">{post.date}</p>
-            <p className="text-gray-700 mt-2">{post.excerpt}</p>
-            <button
-              className="mt-4 text-blue-500 hover:underline text-sm"
-              onClick={() => alert("Read More clicked for " + post.title)}
-            >
-              Read More
-            </button>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-};
-
-const Footer: React.FC = () => {
-  return (
-    <footer className="bg-black text-white py-6">
-      <div className="max-w-6xl mx-auto px-4">
-        <p className="text-center text-sm">
-          &copy; 2023 My Blog. All rights reserved.
-        </p>
-        <p className="text-center text-sm">
-          <a href="#about" className="hover:underline text-gray-400">About</a> |
-          <a href="#contact" className="hover:underline text-gray-400">Contact</a>
-        </p>
-      </div>
-    </footer>
-  );
-};
-
-const Sidebar: React.FC = () => {
-  return (
-    <aside className="p-4 border rounded shadow-md bg-white">
-      <h2 className="font-bold text-lg mb-2">Sidebar</h2>
-      <ul className="space-y-2">
-        <li>
-          <a href="#link1" className="text-blue-500 hover:underline">Link 1</a>
-        </li>
-        <li>
-          <a href="#link2" className="text-blue-500 hover:underline">Link 2</a>
-        </li>
-        <li>
-          <a href="#link3" className="text-blue-500 hover:underline">Link 3</a>
-        </li>
-      </ul>
-    </aside>
-  );
-};
+          import Header from './Header'
+          import HeroSection from './HeroSection'
+          import BlogList from './BlogList'
+          import Footer from './Footer'
+          import Sidebar from './Sidebar'
 
 const GeneratedPage: React.FC = () => {
   return (
@@ -185,6 +197,53 @@ export default GeneratedPage;
 `,
         },
       },
+
+      Sidebar:{
+        directory:{
+          "index.tsx":{
+            file:{
+              contents:`const Sidebar: React.FC = () => {
+        return (
+          <aside className="p-4 border rounded shadow-md bg-white">
+            <h2 className="font-bold text-lg mb-2">Sidebar</h2>
+            <ul className="space-y-2">
+              <li>
+                <a href="#link1" className="text-blue-500 hover:underline">Link 1</a>
+              </li>
+              <li>
+                <a href="#link2" className="text-blue-500 hover:underline">Link 2</a>
+              </li>
+              <li>
+                <a href="#link3" className="text-blue-500 hover:underline">Link 3</a>
+              </li>
+            </ul>
+          </aside>
+        );
+      };
+      
+      export default Sidebar`
+            }
+          }
+        }
+      },
+
+    }
+  },
+
+  "index.html": {
+    file: {
+      contents: `<!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Vite React Blog Project</title>
+    </head>
+    <body>
+      <div id="root"></div>
+      <script type="module" src="src/main.tsx"></script>
+    </body>
+  </html>`,
     },
   },
 
